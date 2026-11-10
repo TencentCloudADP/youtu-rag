@@ -589,13 +589,19 @@ memoryEnabled=false  # 设置为true启用双层记忆机制
 bash start.sh
 
 # 方式2：直接使用uvicorn
-uv run uvicorn utu.rag.api.main:app --reload --host 0.0.0.0 --port 8000
+uv run uvicorn utu.rag.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 启动成功后，访问以下地址：
 
 - 📱 前端界面: http://localhost:8000
 - 📊 监控面板: http://localhost:8000/monitor
+
+> [!WARNING]
+> **安全提示**：Youtu-RAG 的 API 目前**没有内置认证**。任何能访问服务端口的人都可以管理知识库和文件、使用你的 LLM API Key 发起对话/Agent 调用，并读取已保存的数据库连接配置。
+> - 服务默认仅监听 `127.0.0.1`。除非前面有强制认证（并启用 HTTPS）的反向代理，**不要**将 `SERVER_HOST` 改为 `0.0.0.0`，也不要把端口暴露到局域网、VPC 或公网。
+> - `CORS_ORIGINS` 默认为空；确需跨域访问时，只添加可信的来源。
+> - 妥善保管 `.env`，在任何共享部署前修改 MinIO `minioadmin/minioadmin` 等默认凭据。
 
 ---
 

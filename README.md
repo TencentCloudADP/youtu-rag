@@ -590,13 +590,19 @@ memoryEnabled=false  # Set to true to enable dual-layer memory mechanism
 bash start.sh
 
 # Method 2: Directly using uvicorn
-uv run uvicorn utu.rag.api.main:app --reload --host 0.0.0.0 --port 8000
+uv run uvicorn utu.rag.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 After successful startup, access the following addresses:
 
 - 📱 Frontend Interface: http://localhost:8000
 - 📊 Monitoring Dashboard: http://localhost:8000/monitor
+
+> [!WARNING]
+> **Security notice**: The Youtu-RAG API currently has **no built-in authentication**. Anyone who can reach the service port can manage knowledge bases and files, run chat/agent sessions using your LLM API keys, and read stored database connection settings.
+> - The service listens on `127.0.0.1` by default. Do **not** change `SERVER_HOST` to `0.0.0.0` or expose the port to a LAN, VPC or the internet unless it sits behind a reverse proxy that enforces authentication (and HTTPS).
+> - `CORS_ORIGINS` is empty by default; only add trusted origins if you really need cross-origin access.
+> - Keep `.env` private, and change default credentials such as the MinIO `minioadmin/minioadmin` before any shared deployment.
 
 ---
 

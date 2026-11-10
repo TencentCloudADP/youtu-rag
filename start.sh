@@ -9,7 +9,7 @@ if [ -f .env ]; then
     set +a
 fi
 
-HOST=${SERVER_HOST:-0.0.0.0}
+HOST=${SERVER_HOST:-127.0.0.1}
 PORT=${SERVER_PORT:-8000}
 
 echo "========================================"

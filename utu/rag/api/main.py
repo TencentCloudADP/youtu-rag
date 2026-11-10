@@ -258,29 +258,26 @@ def register_basic_routes(app: FastAPI):
         import mimetypes
         
         try:
-            file_path = Path(path)
+            # 安全检查：resolve() 规范化 ".." 与符号链接，防止路径穿越
+            try:
+                file_path = Path(path).resolve()
+            except (OSError, RuntimeError, ValueError):
+                raise HTTPException(status_code=400, detail="Invalid path")
             
-            # 安全检查：确保文件存在且是文件
-            if not file_path.exists():
-                raise HTTPException(status_code=404, detail=f"File not found: {path}")
-            
-            if not file_path.is_file():
-                raise HTTPException(status_code=400, detail=f"Path is not a file: {path}")
-            
-            # 安全检查：只允许访问临时目录和项目目录的文件
-            allowed_prefixes = [
-                "/tmp/utu",
-                "/tmp/minio",
-                "/private/tmp/utu",
-                str(settings.PROJECT_ROOT),
+            # 只允许访问 Agent 产物/临时目录（不包含项目根目录，避免 .env 等敏感文件泄露）
+            allowed_dirs = [
+                Path("/tmp/utu").resolve(),
+                Path(os.getenv("MINIO_LOCAL_TMP_DIR", "/tmp/minio")).resolve(),
+                (settings.PROJECT_ROOT / "workspace").resolve(),
             ]
-            
-            path_str = str(file_path.absolute())
-            if not any(path_str.startswith(prefix) for prefix in allowed_prefixes):
+            if not any(file_path.is_relative_to(d) for d in allowed_dirs):
                 raise HTTPException(
                     status_code=403, 
                     detail="Access denied: File path not in allowed directories"
                 )
+            
+            if not file_path.is_file():
+                raise HTTPException(status_code=404, detail="File not found")
             
             # 获取 MIME 类型
             mime_type, _ = mimetypes.guess_type(str(file_path))

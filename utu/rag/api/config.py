@@ -16,10 +16,11 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     APP_DESCRIPTION: str = "Backend API for agent workflow visualization and chat interface"
     PROJECT_ROOT: Path = project_root
-    SERVER_HOST: str = os.getenv("SERVER_HOST", "0.0.0.0")
+    SERVER_HOST: str = os.getenv("SERVER_HOST", "127.0.0.1")
     SERVER_PORT: int = int(os.getenv("SERVER_PORT", "8000"))
     FRONTEND_DIR: Path = project_root / "frontend" / "rag_webui"
-    CORS_ORIGINS: list = ["*"]
+    # Same-origin UI needs no CORS; set a JSON list in .env to allow specific origins.
+    CORS_ORIGINS: list[str] = []
     LOG_LEVEL: str = os.getenv("UTU_LOG_LEVEL", "INFO")
     MINIO_ENDPOINT: str = os.getenv("MINIO_ENDPOINT", "localhost:9000")
     MINIO_ACCESS_KEY: str = os.getenv("MINIO_ACCESS_KEY", "minioadmin")

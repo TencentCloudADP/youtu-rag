@@ -59,6 +59,13 @@ SERPER_API_KEY=你的_SERPER_API_KEY
 JINA_API_KEY=你的_JINA_API_KEY
 ```
 
+如需改用 [Keenable](https://docs.keenable.ai/) 进行网页搜索，请在 `configs/tools/search.yaml` 中设置 `search_engine: keenable` 并添加其 API Key。默认仍为 Serper。
+
+```sh
+# 从 https://app.keenable.ai/console/api-keys 获取
+KEENABLE_API_KEY=你的_KEENABLE_API_KEY
+```
+
 ### OCR 工具包（`Youtu-Parsing`）
 
 Youtu-RAG 集成了用于从图像和文档中提取文本的 OCR 服务：

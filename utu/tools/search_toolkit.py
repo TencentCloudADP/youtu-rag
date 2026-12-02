@@ -38,6 +38,10 @@ class SearchToolkit(AsyncBaseToolkit):
                 from .search.duckduckgo_search import DuckDuckGoSearch
 
                 self.search_engine = DuckDuckGoSearch(self.config.config)
+            case "keenable":
+                from .search.keenable_search import KeenableSearch
+
+                self.search_engine = KeenableSearch(self.config.config)
             case _:
                 raise ValueError(f"Unsupported search engine: {search_engine}")
         crawl_engine = self.config.config.get("crawl_engine", "jina")

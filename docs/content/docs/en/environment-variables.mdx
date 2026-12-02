@@ -59,6 +59,13 @@ SERPER_API_KEY=YOUR_SERPER_API_KEY
 JINA_API_KEY=YOUR_JINA_API_KEY
 ```
 
+To use [Keenable](https://docs.keenable.ai/) for web search instead, set `search_engine: keenable` in `configs/tools/search.yaml` and add its key. Serper stays the default.
+
+```sh
+# Get from https://app.keenable.ai/console/api-keys
+KEENABLE_API_KEY=YOUR_KEENABLE_API_KEY
+```
+
 ### OCR Toolkit (`Youtu-Parsing`)
 
 Youtu-RAG integrates an OCR service for extracting text from images and documents:

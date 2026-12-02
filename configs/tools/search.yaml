@@ -6,8 +6,10 @@ config:
   # search config
   # - `JINA_API_KEY` (Optional) for jina. Ref: https://jina.ai/
   # - `SERPER_API_KEY` is required for google. Ref: https://serper.dev/
-  search_engine: google  # google | jina | baidu | duckduckgo
+  # - `KEENABLE_API_KEY` is required for keenable. Ref: https://docs.keenable.ai/
+  search_engine: google  # google | jina | baidu | duckduckgo | keenable
   search_params: {}  # {"gl": "cn", "hl": "zh-cn"}  # search params for google & jina
+  keenable_params: {}  # {"mode": "realtime"}  # extra request fields for keenable
   search_banned_sites: []
 
   # crawl config
